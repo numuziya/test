@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rooftop Bandit Arena</title>
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero-panel">
+        <div>
+          <p class="eyebrow">Browser fighting prototype</p>
+          <h1>Rooftop Bandit Arena</h1>
+          <p class="tagline">bandit.rip のスピード感に着想を得た、すぐ遊べるローカル対戦風ブラウザ格闘ゲーム。</p>
+        </div>
+        <div class="menu-card">
+          <label for="fighterSelect">Bandit Select</label>
+          <select id="fighterSelect" aria-label="ファイター選択">
+            <option value="ronin">Crimson Ronin</option>
+            <option value="spark">Neon Spark</option>
+            <option value="tank">Iron Vandal</option>
+          </select>
+          <button id="startButton">Training Mode を開始</button>
+          <button id="resetButton" class="ghost">リセット</button>
+        </div>
+      </section>
+
+      <section class="hud" aria-live="polite">
+        <div><span>YOU</span><strong id="playerHp">100</strong></div>
+        <div><span>BOT</span><strong id="botHp">100</strong></div>
+        <div><span>COMBO</span><strong id="combo">0</strong></div>
+        <div><span>TIMER</span><strong id="timer">90</strong></div>
+      </section>
+
+      <canvas id="gameCanvas" width="960" height="540" aria-label="Rooftop Bandit Arena game canvas"></canvas>
+
+      <section class="controls">
+        <h2>Controls</h2>
+        <ul>
+          <li><kbd>A</kbd>/<kbd>D</kbd> 移動、<kbd>W</kbd> ジャンプ、<kbd>Space</kbd> ダッシュ</li>
+          <li><kbd>J</kbd> 近接、<kbd>K</kbd> 遠距離、<kbd>L</kbd> 必殺（ゲージ消費）</li>
+          <li>体力を先に 0 にした方が勝利。リングアウトでもダメージ。</li>
+        </ul>
+      </section>
+    </main>
+    <script type="module" src="src/game.js"></script>
+  </body>
+</html>
